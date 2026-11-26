@@ -60,7 +60,7 @@ nu_Window *nu_create_window(size_t width, size_t height, const char *title, bool
 
   // Create a glfwWindow
   GLFWmonitor *monitor = fullscreen ? glfwGetPrimaryMonitor() : NULL;
-  const GLFWvidmode vidmode = glfwGetVideoMode(monitor);
+  const GLFWvidmode *vidmode = glfwGetVideoMode(monitor);
   if (vidmode) {
     width = (size_t)vidmode->width;
     height = (size_t)vidmode->height;
