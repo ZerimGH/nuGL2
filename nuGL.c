@@ -60,7 +60,13 @@ nu_Window *nu_create_window(size_t width, size_t height, const char *title, bool
 
   // Create a glfwWindow
   GLFWmonitor *monitor = fullscreen ? glfwGetPrimaryMonitor() : NULL;
-  GLFWwindow*glfw_window = glfwCreateWindow(width, height, title, monitor, NULL);
+  const GLFWvidmode vidmode = glfwGetVideoMode(monitor);
+  if (vidmode) {
+    width = (size_t)vidmode->width;
+    height = (size_t)vidmode->height;
+  }
+
+  GLFWwindow *glfw_window = glfwCreateWindow(width, height, title, monitor, NULL);
   if(!glfw_window) {
     fprintf(stderr, "(nu_create_window): Error creating window, glfwCreateWindow() returned NULL .\n");
     glfwTerminate();
